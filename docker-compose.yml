@@ -1,0 +1,31 @@
+services:
+  db-dimdim-566500:    
+    image: mysql:8.0
+    container_name: db-dimdim-566500
+    environment:
+      MYSQL_DATABASE: dimdim_db
+      MYSQL_ROOT_PASSWORD: 123456
+    ports:
+      - "3307:3306"
+    networks:
+      - dimdim-net
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  app-dimdim-566500:
+    build: .
+    container_name: app-dimdim-566500
+    restart: always 
+    ports:             
+      - "8081:8080"
+    depends_on:
+      - db-dimdim-566500   
+    networks:
+      - dimdim-net
+
+networks:
+  dimdim-net:
+    driver: bridge
+
+volumes:
+  mysql_data:
